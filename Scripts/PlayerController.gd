@@ -18,10 +18,8 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		if velocity.y < TERMINAL_VELOCITY:
 			velocity.y += get_gravity().y * delta * GRAVITY_MULTIPLER
-			print("gravity")
 		else:
 			velocity.y = TERMINAL_VELOCITY
-			print("terminal")
 
 
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
@@ -35,20 +33,16 @@ func _physics_process(delta: float) -> void:
 
 	animator.flip_h = HorizontalInput < 0
 	
-	if HorizontalInput < 0.5:
+	if abs(HorizontalInput) < 0.6:
 		animator.play("Walk")
-	if abs(Input.get_axis("MoveLeft", "MoveRight")) > 0.5 && Input.is_action_pressed("Walk") == false:
+	if abs(HorizontalInput) > 0.6:
 		animator.play("Run")
-	if Input.get_axis("MoveLeft", "MoveRight") == 0:
+	if HorizontalInput == 0:
 		animator.play("Idle")
 	
-	if velocity.x > MAX_HORIZONTAL_VELOCITY && HorizontalInput != 0:
-		velocity.x = MAX_HORIZONTAL_VELOCITY
-	elif  HorizontalInput != 0:
-		velocity.x += HorizontalInput * HORIZONTAL_ACCELERATION
-	if HorizontalInput == 0 && velocity.x > 0:
-		velocity.x -= HORIZONTAL_DAMPENING;
-	if HorizontalInput == 0 && velocity.x < 0:
-		velocity.x += HORIZONTAL_DAMPENING;
+	if HorizontalInput != 0:
+		velocity.x = move_toward(velocity.x, HorizontalInput * MAX_HORIZONTAL_VELOCITY, HORIZONTAL_ACCELERATION * delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0, HORIZONTAL_DAMPENING * delta)
 
 	move_and_slide()

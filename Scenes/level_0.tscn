@@ -206,6 +206,9 @@ size = Vector2(1126, 91)
 [node name="Player" type="CharacterBody2D" parent="."]
 scale = Vector2(4, 4)
 script = ExtResource("1_pspvu")
+HORIZONTAL_ACCELERATION = 1300.0
+HORIZONTAL_DAMPENING = 1500.0
+MAX_HORIZONTAL_VELOCITY = 450.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 position = Vector2(0, 4.5)
